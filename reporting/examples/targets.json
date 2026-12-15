@@ -1,0 +1,13 @@
+{
+  "period": "2026-09",
+  "source_id": "synthetic_plan_v1",
+  "as_of": "2026-10-02T09:00:00Z",
+  "complete": true,
+  "records": {
+    "active": 18,
+    "delivered": 30,
+    "remote": 12,
+    "onsite": 18,
+    "repeat": 10
+  }
+}

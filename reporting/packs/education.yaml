@@ -1,0 +1,41 @@
+{
+  "id": "education",
+  "version": "1.0.0",
+  "title": "Academic support report",
+  "subject": "learner",
+  "event": "tutoring session",
+  "owner": "Academic Affairs",
+  "threshold": 5,
+  "metrics": [
+    {
+      "id": "active",
+      "label": "Learners served",
+      "op": "unique",
+      "mode": "all"
+    },
+    {
+      "id": "delivered",
+      "label": "Tutoring sessions",
+      "op": "events",
+      "mode": "all"
+    },
+    {
+      "id": "remote",
+      "label": "Remote sessions",
+      "op": "events",
+      "mode": "remote"
+    },
+    {
+      "id": "onsite",
+      "label": "Onsite sessions",
+      "op": "events",
+      "mode": "onsite"
+    },
+    {
+      "id": "repeat",
+      "label": "Returning learners",
+      "op": "repeat",
+      "mode": "all"
+    }
+  ]
+}
