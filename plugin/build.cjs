@@ -15,6 +15,7 @@ const licenses = ['sql.js', 'papaparse', 'fflate', 'postal-mime'].map(name =>
   name + '\n' + fs.readFileSync(path.join(root, 'node_modules', name, name==='postal-mime' ? 'LICENSE.txt' : 'LICENSE'), 'utf8'));
 const grants = process.argv[2] === '--grants';
 esbuild.buildSync({absWorkingDir: root, entryPoints: [grants ? 'plugin/grants.cjs' : 'plugin/main.cjs'],
+  tsconfigRaw: grants ? undefined : {},
   outfile: grants ? path.join(process.argv[3], 'main.js') : 'main.js',
   bundle: true, minifyWhitespace: true, platform: 'browser', format: 'cjs', target: 'es2020', external: ['obsidian','fs','path','crypto'],
   define: { PROTOSTAR_WORKFLOWS: JSON.stringify(workflows) }, legalComments: 'inline',
