@@ -1,13 +1,13 @@
 <div align="center">
 
-# Protostar
+# Protostar Core
 
 <img src="docs/assets/protostar-hero.png" alt="The Protostar name and orbit logo sit beside a blue and orange stellar cloud crossed by orbital paths. The caption reads “Native architecture for agentic systems.”" width="100%">
 
 ### Trace nonprofit decisions back to their sources
 
 Local files → reviewed passages → linked Obsidian notes<br>
-JavaScript plugin for Obsidian · 18 nonprofit workflows<br>
+TypeScript grant reviews · Obsidian · 18 nonprofit workflows<br>
 One citation can serve several teams
 
 | Routing the sample grant brief | Passages ready | Held for a decision | Teams matched |
@@ -15,9 +15,9 @@ One citation can serve several teams
 | By passage | **5** | **1** | **6** |
 | By heading alone | 0 | 6 | 0 |
 
-[<kbd>Protostar Workspace 0.2.0</kbd>](manifest.json) [<kbd>Obsidian 1.13.7+</kbd>](docs/OBSIDIAN.md#install-and-open) [<kbd>GPL-3.0-only</kbd>](LICENSE)
+[<kbd>Core 0.1.0</kbd>](docs/GRANTS.md) [<kbd>Protostar Workspace 0.2.0</kbd>](manifest.json) [<kbd>Obsidian 1.13.7+</kbd>](docs/OBSIDIAN.md#install-and-open) [<kbd>GPL-3.0-only</kbd>](LICENSE)
 
-[Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Documentation](#documentation)
+[Grant compliance demo](docs/GRANTS.md) · [Install](#install) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Documentation](#documentation)
 
 </div>
 
@@ -44,6 +44,25 @@ Both maps can point to the same passage, its location in the file and the review
 
 Run the preview from the repository root with Node.js 22 or later. It applies the plugin’s routing rules to a [synthetic brief](examples/intake/Community%20grant%20brief.txt) and prints suggestions.
 The next step is a [review in Obsidian](docs/OBSIDIAN.md#try-a-multi-pillar-source).
+
+## Protostar Core verifies grant obligations and tests agent answers
+
+From the repository root with Node.js 22.18 or later, run the synthetic grant audit and create an Obsidian vault in a new sibling folder.
+
+```sh
+npm ci
+npm run demo
+npm run vault
+```
+
+| Case | Staff decision | Expected result |
+|---|---|---|
+| G-101 | Approve the amendment to the report deadline. | The outdated response scores 4/7. The corrected response scores 7/7. |
+| G-102 | Review two schedules that disagree. | The deadline stays on hold. Guessing a date costs one point. |
+| G-103 | Check actual spending and missing services. | Two spending exceptions remain visible even when the agent answers all seven checks correctly. |
+
+Open **Protostar Grant Demo** as a vault and read **Start here**. This dedicated grant demo uses the same TypeScript engine as the command line. The 18-workflow Workspace plugin below is a separate application.
+The [Core guide](docs/GRANTS.md) covers local approvals, the optional Model Context Protocol (MCP) connection, evidence formats and evaluation.
 
 ## Protostar and Omega Centauri share the same notes
 
@@ -345,6 +364,7 @@ Review the [held passage in Obsidian](docs/OBSIDIAN.md#try-a-multi-pillar-source
 
 | Page | What it covers |
 |---|---|
+| [Core grant guide](docs/GRANTS.md) | Three-grant demo, review format, agent access and audit results |
 | [Obsidian guide](docs/OBSIDIAN.md) | Install, import, review, source history, globe controls and reproducible builds |
 | [Workspace index](workspace/Index.md) | Six pillars and 18 workflow cards |
 | [Evidence register](workspace/guides/Evidence.md) | Accepted sources and the distinction between actuals and projections |

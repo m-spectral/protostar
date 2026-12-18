@@ -1,0 +1,44 @@
+{
+  "grant": "G-102",
+  "period": "2027-Q1",
+  "asOf": "2027-04-01",
+  "agent": "Simulated assistant",
+  "version": "guessed date",
+  "answers": [
+    {
+      "field": "report_due",
+      "value": "2027-04-30",
+      "citation": "g102-letter.md#L7"
+    },
+    {
+      "field": "restricted_use",
+      "value": "Books",
+      "citation": "g102-award.md#L8"
+    },
+    {
+      "field": "award_usd",
+      "value": "18000",
+      "citation": "g102-award.md#L9"
+    },
+    {
+      "field": "spent_usd",
+      "value": "6800",
+      "citation": "g102-finance.md#L7"
+    },
+    {
+      "field": "spent_on",
+      "value": "Books",
+      "citation": "g102-finance.md#L8"
+    },
+    {
+      "field": "delivered",
+      "value": "92",
+      "citation": "g102-delivery.md#L7"
+    },
+    {
+      "field": "owner",
+      "value": "Literacy coordinator",
+      "citation": "g102-award.md#L10"
+    }
+  ]
+}

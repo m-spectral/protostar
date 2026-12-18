@@ -1,20 +1,28 @@
 {
-  "name": "protostar-workspace",
-  "version": "0.2.0",
+  "name": "protostar-core",
+  "version": "0.1.0",
   "private": true,
   "license": "GPL-3.0-only",
   "scripts": {
     "build": "node plugin/build.cjs",
-    "test": "node --test plugin/*.test.cjs"
+    "demo": "node core/demo.mts",
+    "vault": "node core/vault.mts",
+    "mcp": "node core/mcp.mts",
+    "check": "tsc --noEmit && node --check plugin/build.cjs && node --check plugin/grants.cjs",
+    "test": "node --test plugin/*.test.cjs core/*.test.mts",
+    "verify": "npm run check && npm test && sh tools/verify.sh && git diff --check"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "fflate": "0.8.2",
     "papaparse": "5.5.3",
     "postal-mime": "2.4.3",
     "sql.js": "1.13.0"
   },
   "devDependencies": {
+    "@types/node": "22.20.8",
     "@xmldom/xmldom": "0.9.12",
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
   }
 }

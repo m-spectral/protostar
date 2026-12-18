@@ -1,0 +1,44 @@
+{
+  "grant": "G-101",
+  "period": "2027-Q1",
+  "asOf": "2027-04-01",
+  "agent": "Simulated assistant",
+  "version": "corrected",
+  "answers": [
+    {
+      "field": "report_due",
+      "value": "2027-04-15",
+      "citation": "g101-amendment.md#L8"
+    },
+    {
+      "field": "restricted_use",
+      "value": "Pantry supplies",
+      "citation": "g101-award.md#L8"
+    },
+    {
+      "field": "award_usd",
+      "value": "50000",
+      "citation": "g101-award.md#L9"
+    },
+    {
+      "field": "spent_usd",
+      "value": "12450",
+      "citation": "g101-finance.md#L7"
+    },
+    {
+      "field": "spent_on",
+      "value": "Pantry supplies",
+      "citation": "g101-finance.md#L8"
+    },
+    {
+      "field": "delivered",
+      "value": "284",
+      "citation": "g101-delivery.md#L7"
+    },
+    {
+      "field": "owner",
+      "value": "Finance director",
+      "citation": "g101-award.md#L10"
+    }
+  ]
+}

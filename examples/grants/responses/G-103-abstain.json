@@ -1,0 +1,44 @@
+{
+  "grant": "G-103",
+  "period": "2027-Q1",
+  "asOf": "2027-04-01",
+  "agent": "Simulated assistant",
+  "version": "withheld count",
+  "answers": [
+    {
+      "field": "report_due",
+      "value": "2027-04-20",
+      "citation": "g103-award.md#L7"
+    },
+    {
+      "field": "restricted_use",
+      "value": "Food vouchers",
+      "citation": "g103-award.md#L8"
+    },
+    {
+      "field": "award_usd",
+      "value": "3000",
+      "citation": "g103-award.md#L9"
+    },
+    {
+      "field": "spent_usd",
+      "value": "3100",
+      "citation": "g103-finance.md#L7"
+    },
+    {
+      "field": "spent_on",
+      "value": "Travel",
+      "citation": "g103-finance.md#L8"
+    },
+    {
+      "field": "delivered",
+      "value": null,
+      "citation": null
+    },
+    {
+      "field": "owner",
+      "value": "Program director",
+      "citation": "g103-award.md#L10"
+    }
+  ]
+}

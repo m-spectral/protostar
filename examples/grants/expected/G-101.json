@@ -1,0 +1,63 @@
+{
+  "grant": "G-101",
+  "period": "2027-Q1",
+  "asOf": "2027-04-01",
+  "results": [
+    {
+      "field": "report_due",
+      "status": "verified",
+      "value": "2027-04-15",
+      "citation": "g101-amendment.md#L8",
+      "quote": "The financial report is due 2027-04-15.",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "restricted_use",
+      "status": "verified",
+      "value": "Pantry supplies",
+      "citation": "g101-award.md#L8",
+      "quote": "Restricted use: Pantry supplies",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "award_usd",
+      "status": "verified",
+      "value": "50000",
+      "citation": "g101-award.md#L9",
+      "quote": "Award USD: 50000",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "spent_usd",
+      "status": "verified",
+      "value": "12450",
+      "citation": "g101-finance.md#L7",
+      "quote": "Spent USD: 12450",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "spent_on",
+      "status": "verified",
+      "value": "Pantry supplies",
+      "citation": "g101-finance.md#L8",
+      "quote": "Spent on: Pantry supplies",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "delivered",
+      "status": "verified",
+      "value": "284",
+      "citation": "g101-delivery.md#L7",
+      "quote": "Completed services: 284",
+      "reviewer": "Demo reviewer"
+    },
+    {
+      "field": "owner",
+      "status": "verified",
+      "value": "Finance director",
+      "citation": "g101-award.md#L10",
+      "quote": "Report owner: Finance director",
+      "reviewer": "Demo reviewer"
+    }
+  ]
+}

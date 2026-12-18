@@ -1,0 +1,53 @@
+.modal.protostar-grants {
+  width: min(680px, 92vw);
+}
+.protostar-grants .modal-content {
+  overflow-wrap: anywhere;
+}
+.protostar-grants section {
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  padding: var(--size-4-4);
+  margin-block: var(--size-4-4);
+}
+.protostar-grants section h3 {
+  margin-top: 0;
+}
+.protostar-grants p {
+  margin-block: var(--size-4-2);
+}
+.protostar-grants button, .protostar-grants select {
+  margin: 0 var(--size-4-2) var(--size-4-1) 0;
+  max-width: 100%;
+}
+.protostar-grants small {
+  color: var(--text-muted);
+  margin-inline-end: var(--size-4-2);
+}
+.protostar-grants blockquote {
+  margin: var(--size-4-1) 0 var(--size-4-3);
+  padding-inline-start: var(--size-4-3);
+  border-inline-start: 2px solid var(--interactive-accent);
+  white-space: pre-wrap;
+}
+.protostar-grants textarea, .protostar-grants input {
+  display: block;
+  width: 100%;
+  margin: var(--size-4-1) 0 var(--size-4-3);
+}
+.protostar-grants textarea {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  resize: vertical;
+}
+.protostar-grants details {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-block: var(--size-4-2);
+}
+.protostar-grants summary {
+  cursor: pointer;
+}
+.protostar-grants summary span {
+  margin-inline-start: var(--size-4-3);
+  color: var(--text-muted);
+}
