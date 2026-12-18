@@ -48,7 +48,7 @@ class NonprofitWorkspace(unittest.TestCase):
 
     def test_local_document_links(self):
         for path in ROOT.rglob("*.md"):
-            if ".git" in path.parts:
+            if ".git" in path.parts or "node_modules" in path.parts:
                 continue
             for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
                 if "://" not in target and not target.startswith("#"):

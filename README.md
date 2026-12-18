@@ -2,6 +2,10 @@
 
 An auditable Markdown workspace for small nonprofits. Staff choose one of 18 workflows across six pillars, gather its required evidence, prepare the specified deliverable and route it to the named reviewer. A local reporting console supplies reproducible service counts and signed monthly reports.
 
+## Install the Obsidian plugin
+
+Protostar Workspace imports local files and SQLite tables, preserves original bytes and source locations, and lets a reviewer turn extracted evidence into semantic definitions and linked entities. It builds Markdown Maps of Content, a task router and 18 evidence-aware workflow contexts. On desktop, the same notes open in the Omega Centauri globe. [Installation and first review](docs/OBSIDIAN.md)
+
 ## Use the workspace
 
 Open the [workspace index](workspace/Index.md) on GitHub, or copy the `workspace/` directory into a private location and open it in Obsidian or a Markdown editor. The index and workflow cards work without plugins or a model.
@@ -16,6 +20,10 @@ Open the [workspace index](workspace/Index.md) on GitHub, or copy the `workspace
 | [People and Culture](workspace/pillars/People%20and%20Culture.md) | Hiring kits, 90-day onboarding, handbook questions |
 
 Start with the [synthetic board packet](workspace/examples/Board-packet.md). Follow each evidence link, compare its digest in the review record, and check the figures against the source. For a new task, copy the [workflow record](workspace/templates/Workflow-record.md) into the private workspace. Each workflow specifies the conditions that require a reviewer to hold the output.
+
+## Route nonprofit files into pillar maps
+
+In the Obsidian plugin, import a cleared source and inspect each extracted assertion beside its passage and locator. A passage can belong to several pillars. Distinctive phrases suggest routes. General or unmatched language goes to a reviewer. Select the facts and confirm their pillars, then choose **Commit review and build maps**. Current pillar maps link each accepted assertion to its source. **Resolve held pillar matches** reopens the archived evidence for a later decision. [Installation, file formats and review procedure](docs/OBSIDIAN.md)
 
 ## Run the reporting example
 

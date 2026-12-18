@@ -1,0 +1,20 @@
+{
+  "name": "protostar-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node plugin/build.cjs",
+    "test": "node --test plugin/*.test.cjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "papaparse": "5.5.3",
+    "postal-mime": "2.4.3",
+    "sql.js": "1.13.0"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "esbuild": "0.25.12"
+  }
+}
