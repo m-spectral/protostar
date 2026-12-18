@@ -2,7 +2,11 @@
 
 ## Install and open
 
-Use Obsidian 1.13.7 or later. Unzip the release into `<vault>/.obsidian/plugins/` so that the installed folder is `<vault>/.obsidian/plugins/protostar-workspace/`. The installed folder contains `main.js`, `manifest.json` and `styles.css`. You can also copy these three files from the repository root. Enable **Protostar Workspace** in Community plugins, then choose its orbit ribbon icon or **Protostar Workspace: Open workspace**.
+Use Obsidian 1.13.7 or later. Unzip the release into `<vault>/.obsidian/plugins/` so that the installed folder is `<vault>/.obsidian/plugins/protostar-workspace/`. The installed folder contains `main.js`, `manifest.json` and `styles.css`. You can also copy these three files from the repository root. Open the vault in Obsidian. In **Settings → Community plugins**, turn on community plugins if prompted, then enable **Protostar Workspace** under **Installed plugins**. Choose the orbit ribbon icon or run **Protostar Workspace: Open workspace**. [Obsidian community plugin settings](https://obsidian.md/help/community-plugins)
+
+A vault is a folder that Obsidian opens as a workspace. Each vault has its own plugins. If the command is missing, check the active vault and look for `main.js` directly inside `.obsidian/plugins/protostar-workspace/`. Reopen the vault after copying the files. [Open an existing folder as a vault](https://obsidian.md/help/vault)
+
+If you see the original workflow cards, open **Protostar Workspace: Open workspace → Open maps and workflow contexts**. The plugin opens `Protostar/Protostar Index.md` in the active vault. A new vault has empty maps until you commit a review.
 
 The plugin runs in the vault. It bundles its database and document readers. It needs no Python runtime, API key, model, backend or network connection. The separate reporting console has its own installation and signing procedure.
 

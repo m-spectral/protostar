@@ -112,3 +112,18 @@ test('PDF pages supply page and extracted line, and preserve the source buffer',
   assert.equal(fact.locator,'page 1, line 1');assert.equal(fact.value,'approved');
   assert.equal(new TextDecoder().decode(input),'unchanged');
 });
+
+test('README reports the installed versions, workflow count and routing example', () => {
+  const { readFileSync, readdirSync } = require('node:fs');
+  const { execFileSync } = require('node:child_process');
+  const { join } = require('node:path');
+  const manifest = require('../manifest.json');
+  const root = join(__dirname, '..');
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  const workflows = readdirSync(join(root, 'workspace/workflows')).filter(name => name.endsWith('.md'));
+  const example = execFileSync(process.execPath, [join(root, 'examples/intake/preview.cjs')], {encoding: 'utf8'});
+  assert.ok(readme.includes(manifest.name + ' ' + manifest.version));
+  assert.ok(readme.includes('Obsidian ' + manifest.minAppVersion + '+'));
+  assert.ok(readme.includes(workflows.length + ' nonprofit workflows'));
+  assert.equal(readme.split('```text\n')[1].split('```')[0], example);
+});
