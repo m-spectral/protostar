@@ -4,6 +4,10 @@ Core 0.1.0 resolves seven fields for one grant, reporting quarter and date. The 
 
 ## Start with the Desktop demo
 
+[Follow the evidence on GitHub](REFERENCE-AUDIT.md) without installing anything. To try the review yourself, download **Protostar-Grant-Demo-0.1.0.zip** from [Releases](https://github.com/m-spectral/protostar/releases) and extract it into a new folder. If the preview is unavailable, [build the same vault from source](#reproduce-locally).
+
+Use the folder containing `Start here.md` and the hidden `.obsidian` directory. Keep this fictional exercise separate from your work vault.
+
 Open the **Protostar Grant Demo** folder as a vault in Obsidian 1.13.7 or later on desktop. The prepared vault includes the plugin. Under **Settings → Community plugins**, enable **Protostar Grants** and run **Protostar Grants: Review grant compliance** from the command palette. Follow **Start here**.
 
 | Case | What to do | Expected result |
@@ -11,14 +15,14 @@ Open the **Protostar Grant Demo** folder as a vault in Obsidian 1.13.7 or later 
 | G-101 | Set the date to February 28, 2027, then April 1, 2027. | The first date shows March 15. Once the amendment takes effect on March 1 the pending date is withheld. |
 | G-101 | Inspect the quote and prior value. Enter a reviewer name and approve the source. | April 15 becomes current. Original award terms remain in effect. Open the citation to see line 8 of the amendment. |
 | G-101 | Select the outdated response and run the audit. Repeat with the corrected response. | The first has a stale date, another grant’s citation and an incorrect service count. The second matches all seven reviewed fields. |
-| G-102 | Compare the award with the second schedule. | A date conflict withholds both dates. An agent guessing one scores 6/7. |
+| G-102 | Compare the award with the second schedule. | Core withholds the deadline because the schedules conflict. An agent guessing one scores 6/7. |
 | G-103 | Read the finance exceptions and run the abstention sample. | Spending of USD 3,100 exceeds the USD 3,000 award. Travel differs from the approved food vouchers category. The agent correctly withholds the missing service count. |
 
 **Reference audit.md** is a fixed, fully reviewed example. The live panel reads your own reviews. The demo has no dependency on the globe or the original Workspace plugin.
 
 ## Reproduce locally
 
-Use Node.js 22.18+ with npm. From the project root on a fresh checkout, install the pinned packages once. All demo commands then work offline. The supplied Desktop project already has those packages.
+Use Node.js 22.18+ with npm. From the project root on a fresh checkout, install the pinned packages once. All demo commands then work offline.
 
 ```sh
 npm ci
@@ -100,6 +104,6 @@ The result lists each reported and expected value, both citations and a verdict.
 
 ## Scope and verification
 
-This first workflow uses one financial report per grant and quarter and a documented Markdown input format. The [original Workspace plugin](OBSIDIAN.md) still handles broader file ingestion and the 18 workflow cards. Staff prepare the scoped grant records from cleared material. The fixture scores measure deterministic behavior on synthetic examples. Field accuracy, handoff recovery and financial impact require organizational pilots.
+This first workflow uses one financial report per grant and quarter and a documented Markdown input format. The [original Workspace plugin](OBSIDIAN.md) still handles broader file ingestion and the 18 workflow cards. Staff prepare the scoped grant records from cleared material. The [evaluation plan](EVALUATION.md) distinguishes the synthetic test results from the outcomes that require organizational pilots.
 
 Run `npm run verify` for strict TypeScript checks, adapter syntax, Node tests, Python tests and the reporting demonstration. The grant tests include MCP isolation, competing reviews, dated replacements and modified evidence.

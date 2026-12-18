@@ -2,7 +2,9 @@
 
 ## Install and open
 
-Use Obsidian 1.13.7 or later. Unzip the release into `<vault>/.obsidian/plugins/` so that the installed folder is `<vault>/.obsidian/plugins/protostar-workspace/`. The installed folder contains `main.js`, `manifest.json` and `styles.css`. You can also copy these three files from the repository root. Open the vault in Obsidian. In **Settings → Community plugins**, turn on community plugins if prompted, then enable **Protostar Workspace** under **Installed plugins**. Choose the orbit ribbon icon or run **Protostar Workspace: Open workspace**. [Obsidian community plugin settings](https://obsidian.md/help/community-plugins)
+For the three-grant audit, follow the [Protostar Grants demo](GRANTS.md). This guide covers the separate Workspace plugin and its 18 workflow cards.
+
+Use Obsidian 1.13.7 or later. Create `<vault>/.obsidian/plugins/protostar-workspace/` and copy `main.js`, `manifest.json`, `styles.css` and `LICENSE` from the repository root into that folder. Open the vault in Obsidian. In **Settings → Community plugins**, turn on community plugins if prompted, then enable **Protostar Workspace** under **Installed plugins**. Choose the orbit ribbon icon or run **Protostar Workspace: Open workspace**. [Obsidian community plugin settings](https://obsidian.md/help/community-plugins)
 
 A vault is a folder that Obsidian opens as a workspace. Each vault has its own plugins. If the command is missing, check the active vault and look for `main.js` directly inside `.obsidian/plugins/protostar-workspace/`. Reopen the vault after copying the files. [Open an existing folder as a vault](https://obsidian.md/help/vault)
 
@@ -76,13 +78,12 @@ On desktop, install and enable **Omega Centaur** (`omega-centaur`) in the same v
 
 ## Build and verify
 
-Use Node.js 22 or later. From the repository root, run:
+Use Node.js 22.18 or later. Run the checks and rebuild Workspace from the repository root.
 
 ```sh
 npm ci
-npm test
+npm run verify
 npm run build
-sh tools/verify.sh
 ```
 
 The lockfile pins build inputs. The build embeds the workflow cards and dependency notices in `main.js`. The installable bundle is committed for offline installation. GitHub Actions checks that a fresh build matches it. To reproduce the installable ZIP from a release commit, run:

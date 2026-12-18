@@ -2,9 +2,13 @@
 
 ## Reporting a problem
 
-Share the affected version, operating system, steps to reproduce and expected result privately with the project maintainer or the person who supplied your copy. Use a synthetic source. Keep real vaults, receipts, signing keys and identifying records out of public reports.
+Use the email link on [the maintainer’s website](https://www.morphystrategyco.com/) to contact [@m-spectral](https://github.com/m-spectral) privately. Use the subject **Protostar security**. Include the affected version, operating system, steps to reproduce and expected result. Use a synthetic source. Keep real vaults, receipts, signing keys and identifying records out of public reports.
 
-## Vault access
+## Grant reviews and agents
+
+Keep the demo separate from working vaults. The optional [MCP tool](docs/GRANTS.md#connect-an-agent-through-mcp) serves the snapshot selected at startup, including source quotations and reviewer labels. Inspect those fields before sharing. Limit the client’s other file permissions separately. Create a new snapshot and restart the server when evidence or decisions change.
+
+## Workspace vault access
 
 A review archives the entire input, including unselected database tables. Readers with access to the vault may also read rejected text, transcripts and earlier revisions. Review the export before import and limit access to the intended staff. See the [input guide](docs/OBSIDIAN.md#inputs).
 
