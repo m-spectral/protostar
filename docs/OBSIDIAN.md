@@ -38,7 +38,7 @@ Choose external files with **Import files or a SQLite database**, choose existin
 | SRT and VTT | Caption cue text. | Start and end time |
 | Scans, images and recordings with a companion text file | Select the original and a UTF-8 OCR export or transcript together, for example `notice.png` + `notice.png.txt`, `meeting.mp3` + `meeting.mp3.vtt`, or `scan.pdf` + `scan.pdf.txt`. A matching companion in the same vault folder is also recognized. The receipt binds the derived text to its digest and the archived original. | Companion filename and line or caption time range |
 
-The plugin reads existing OCR and transcripts. For local preparation, Tesseract can produce a UTF-8 image transcript (`tesseract notice.png notice.png`). For audio, export timestamped VTT from your transcription tool and name it after the original with `.vtt` appended. The companion limit is 1 MiB. Check derived words and numbers against the original before approval.
+For raw scans and recordings the optional local helper produces the named companion. From the repository root run `python3 tools/prepare_source.py notice.png` (Tesseract), `python3 tools/prepare_source.py scan.pdf` (Poppler and Tesseract), or `python3 tools/prepare_source.py meeting.mp3 --model /path/to/ggml-base.bin` (FFmpeg and whisper.cpp with an installed model). Then select both files. PDF OCR preserves page numbers through form-feed separators. You may also supply an existing UTF-8 OCR export or timestamped VTT/SRT transcript. The companion limit is 1 MiB. Check derived words and numbers against the original before approval.
 
 Use a closed, self-contained SQLite backup. The **entire selected file**, including other tables, is archived on commit. For a database that must stay restricted, export only the cleared records as CSV or JSON and import that file. Each input is limited to 32 MiB and each review to 1,200 candidate facts. Larger collections can be split into named exports. General prose extraction is deterministic and conservative. Reviewers supply meanings that the parser cannot infer.
 
@@ -86,3 +86,7 @@ The lockfile pins build inputs. The build embeds the workflow cards and dependen
 ```sh
 git archive --format=zip --prefix=protostar-workspace/ -o protostar-workspace.zip HEAD LICENSE main.js manifest.json styles.css
 ```
+
+## Try a multi-pillar source
+
+Import the [synthetic community grant brief](../examples/intake/Community%20grant%20brief.txt). The donor briefing sentence suggests both Resource Development and Governance and Strategy. Confirm the suggestions you accept with **Select all ready facts**, enter a reviewer name and commit. Open the six pillar maps under **Workflows**, then open the **Review** map. “Ask staff about the grant” stays there until a person chooses where it belongs or dismisses it. Use **Resolve held pillar matches** to make that decision without uploading the original again.

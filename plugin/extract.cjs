@@ -3,6 +3,7 @@ const { unzipSync, strFromU8 } = require('fflate');
 const initSqlJs = require('sql.js/dist/sql-asm.js');
 const EXTENSIONS = ['md', 'txt', 'csv', 'tsv', 'json', 'db', 'sqlite', 'sqlite3', 'pdf', 'docx', 'xlsx', 'eml', 'vtt', 'srt'];
 const MEDIA = ['png','jpg','jpeg','tiff','webp','mp3','wav','m4a','ogg','mp4','mov','webm'];
+const acceptsCompanion = name => ['pdf', ...MEDIA].includes(name.split('.').pop().toLowerCase());
 const MAX_BYTES = 32 * 1024 * 1024;
 const MAX_FACTS = 1200;
 let sqlite;
@@ -71,7 +72,10 @@ async function extract(name, bytes, options = {}) {
 
   if (options.transcript) {
     const {name: sidecar, text} = options.transcript;
-    if (!/\.(txt|srt|vtt)$/i.test(sidecar)) throw Error('Use a UTF-8 text or caption sidecar.');
+    const originalName = name.split('/').pop();
+    if (!acceptsCompanion(originalName) || !sidecar.startsWith(originalName + '.') ||
+        !/^(txt|srt|vtt)$/i.test(sidecar.slice(originalName.length + 1)))
+      throw Error('Use a text or caption companion named after its original PDF, image or recording.');
     if (ext==='pdf' && /\.txt$/i.test(sidecar) && text.includes('\f')) {
       text.split('\f').forEach((page,i)=>page.split(/\r?\n/).forEach((line,j)=>
         prose(line, sidecar+' · OCR page '+(i+1)+', line '+(j+1), title)));
@@ -222,4 +226,4 @@ async function extract(name, bytes, options = {}) {
   if (!facts.length) throw Error('No readable facts found. For a scanned PDF, import a text export with OCR.');
   return facts;
 }
-module.exports = {extract, databaseTables, EXTENSIONS, MEDIA, MAX_BYTES};
+module.exports = {extract, databaseTables, EXTENSIONS, MEDIA, MAX_BYTES, acceptsCompanion};

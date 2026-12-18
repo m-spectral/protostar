@@ -1,5 +1,5 @@
 const {Plugin, Modal, Notice, FuzzySuggestModal, TFile, loadPdfJs} = require('obsidian');
-const {extract, databaseTables, EXTENSIONS, MEDIA, MAX_BYTES} = require('./extract.cjs');
+const {extract, databaseTables, EXTENSIONS, MEDIA, MAX_BYTES, acceptsCompanion} = require('./extract.cjs');
 const {ROOT, INDEX, hash, history, folder, rebuild, commit, termDefinition} = require('./catalog.cjs');
 const {suggest, PILLARS} = require('./routing.cjs');
 const workflows = PROTOSTAR_WORKFLOWS;
@@ -197,8 +197,9 @@ module.exports = class Protostar extends Plugin {
       if (byName.size!==selected.length) throw Error('Import same-named files separately from distinct vault paths.');
       for (const file of selected) {
         if (!this.active) break;
-        if (/\.(txt|srt|vtt)$/i.test(file.name) && byName.has(file.name.replace(/\.[^.]+$/,''))) continue;
-        const companions=['txt','srt','vtt'].map(ext=>byName.get(file.name+'.'+ext)).filter(Boolean);
+        const original=file.name.replace(/\.(txt|srt|vtt)$/,'');
+        if (original!==file.name && acceptsCompanion(original) && byName.has(original)) continue;
+        const companions=acceptsCompanion(file.name) ? ['txt','srt','vtt'].map(ext=>byName.get(file.name+'.'+ext)).filter(Boolean) : [];
         if (companions.length>1) throw Error('Choose one OCR text or transcript for '+file.name);
         const sidecar=companions[0];
         if (file.size > MAX_BYTES || (sidecar && sidecar.size>1024*1024)) throw Error('Source or transcript exceeds its size limit.');
@@ -211,7 +212,7 @@ module.exports = class Protostar extends Plugin {
   vaultPicker() {
     this.dialog=new VaultSourcePicker(this.app,file=>this.run(async()=>{
       if (file.stat.size > MAX_BYTES) throw Error('Source exceeds 32 MiB.');
-      const companions=['txt','srt','vtt'].map(ext=>this.app.vault.getAbstractFileByPath(file.path+'.'+ext)).filter(Boolean);
+      const companions=acceptsCompanion(file.name) ? ['txt','srt','vtt'].map(ext=>this.app.vault.getAbstractFileByPath(file.path+'.'+ext)).filter(Boolean) : [];
       if (companions.length>1) throw Error('Keep one matching OCR text or transcript beside the source.');
       const sidecar=companions[0];
       if (sidecar && sidecar.stat.size>1024*1024) throw Error('Transcript exceeds 1 MiB.');

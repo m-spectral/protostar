@@ -95,3 +95,47 @@ test('source and receipt integrity are verified before regeneration',async()=>{
   vault.getFiles().find(f=>f.extension==='json').data+=' ';
   await assert.rejects(rebuild(vault,flows),/Receipt integrity/);
 });
+
+test('installable plugin commits an import, reopens a held passage, and updates its pillar map',async()=>{
+  const fs=require('node:fs'), path=require('node:path');
+  const vault=new Vault();
+  class File {}
+  class Modal {
+    constructor(app){this.app=app;}
+    open() {}
+    close(){this.onClose?.();}
+  }
+  const api={Plugin:class {},Modal,Notice:class {},FuzzySuggestModal:Modal,TFile:File};
+  const bundle={exports:{}};
+  const code=fs.readFileSync(path.join(__dirname,'../main.js'),'utf8');
+  new Function('require','module','exports',code)(key=>key==='obsidian'?api:require(key),bundle,bundle.exports);
+  const plugin=new bundle.exports();
+  plugin.active=true;plugin.app={vault};
+  const raw=bytes('The donor briefing requires a board vote.\nAsk staff about the grant.');
+  const importing=plugin.ingest('upload/Award.txt',raw);
+  await new Promise(done=>setImmediate(done));
+  // Digesting inputs can take several event-loop turns.
+  for(let i=0;i<100 && !plugin.dialog?.review;i++) await new Promise(done=>setTimeout(done,5));
+  const preview=plugin.dialog.review;
+  preview.reviewer='Fixture curator';
+  preview.facts[0].approved=true;
+  assert.equal(preview.facts[1].routing.held,true);
+  plugin.dialog.accepted=true;plugin.dialog.close();
+  assert.equal(await importing,true);
+  await plugin.heldPicker();
+  const [held]=plugin.dialog.getItems();
+  assert.equal(held.snapshot,await hash(raw));
+  plugin.dialog.onChooseItem(held);
+  for(let i=0;i<100 && !plugin.dialog?.review;i++) await new Promise(done=>setTimeout(done,5));
+  const revised=plugin.dialog.review;
+  const fact=revised.facts[1];
+  fact.routing.pillars=['People and Culture'];fact.routing.held=false;fact.approved=true;
+  plugin.dialog.accepted=true;plugin.dialog.close();
+  for(let i=0;i<100 && plugin.busy;i++) await new Promise(done=>setTimeout(done,5));
+  assert.equal((await history(vault,true)).receipts.size,2);
+  const queue=vault.getAbstractFileByPath('Protostar/Maps/Protostar Review MOC.md').data;
+  assert.match(queue,/No held matches/);
+  assert.match(vault.getAbstractFileByPath('Protostar/Maps/Protostar People and Culture MOC.md').data,/Ask staff about the grant/);
+  assert.equal(vault.getFiles().filter(f=>f.path.startsWith('Protostar/ICM/') && f.path.endsWith('/CONTEXT.md') &&
+    f.path.split('/').length===4).length,18);
+});

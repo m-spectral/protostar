@@ -45,6 +45,8 @@ test('one grant, six pillar maps, exact citations and a persistent undecided pas
   assert.match(pillarPage(pages,domains[1]),/line 2.*#\^fact-2/);
   assert.match(pillarPage(pages,domains[2]),/line 2.*#\^fact-2/);
   assert.match(pages.get('Protostar/Maps/Protostar Review MOC.md'),/line 4.*Ask staff about the grant/);
+  assert.match(pages.get('Protostar/Maps/Protostar Review MOC.md'),/#\^held-4\|upload\/Award.txt/);
+  assert.ok([...pages.entries()].some(([p,body])=>p.includes('/Evidence/') && body.includes('^held-4')));
   const resolved=JSON.parse(JSON.stringify(r));
   resolved.facts[3].routing.pillars=[domains[1]];
   resolved.facts[3].routing.held=false;
@@ -95,6 +97,10 @@ test('email and caption evidence reference decoded body lines and original cue t
   await assert.rejects(extract('meeting.mp3',bytes('media')),/transcript/);
   const [ocr]=await extract('scan.pdf',bytes('original'),{transcript:{name:'scan.pdf.txt',text:'Budget: $200'}});
   assert.equal(ocr.locator,'scan.pdf.txt · line 1');
+  await assert.rejects(extract('ledger.csv',bytes('Budget\n200'),{
+    transcript:{name:'ledger.csv.txt',text:'Budget: 999'}}),/original PDF/);
+  await assert.rejects(extract('notice.png',bytes('original'),{
+    transcript:{name:'different.png.txt',text:'Unrelated evidence'}}),/named after/);
 });
 
 test('PDF pages supply page and extracted line, and preserve the source buffer',async()=>{

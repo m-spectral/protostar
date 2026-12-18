@@ -78,12 +78,14 @@ async function render({receipts, heads}, workflows) {
       link(ROOT + '/Originals/' + r.snapshot + '.bin') + ' · ' + link(ROOT + '/Receipts/' + id + '.json'), '', '## Reviewed assertions',''];
     if (r.transcript) body.splice(body.indexOf('## Reviewed assertions'),0,
       'Text derived from ' + display(r.transcript.name) + ' · SHA-256 `' + r.transcript.digest + '`', '');
-    const approved = [];
+    const approved = [], pending = [];
     for (const [i,f] of r.facts.entries()) {
       const routing = f.routing;
-      if (live && (routing?.held || (!routing && f.approved))) {
+      if (routing?.held || (!routing && f.approved)) {
         const candidates = routing || suggest(f);
-        held.push('- ' + sourceLink + ' · ' + display(f.locator) + ' · “' + display(f.quote) + '”',
+        const passage = display(f.locator) + ' · “' + display(f.quote) + '”';
+        pending.push('- ' + passage + ' ^held-' + (i+1));
+        if (live) held.push('- [[' + path + '#^held-' + (i+1) + '|' + display(r.origin) + ']] · ' + passage,
           '  - ' + (routing ? display(routing.reason) : 'Earlier receipt has no reviewed pillar assignment.') +
           ' Candidates: ' + (candidates.suggested.map(display).join(', ') || 'none') + '.');
       }
@@ -115,6 +117,7 @@ async function render({receipts, heads}, workflows) {
       }
     }
     if (!r.facts.some(f => f.approved)) body.push('No assertions accepted in this revision.');
+    if (pending.length) body.push('', '## Held at this review', '', ...pending);
     page(path,'evidence',maps.Evidence,r.origin,body);
     evidence.push({path,category:r.category,live,approved,sourceLink});
   }

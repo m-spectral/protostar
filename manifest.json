@@ -1,7 +1,7 @@
 {
   "id": "protostar-workspace",
   "name": "Protostar Workspace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.13.7",
   "description": "Build a source-traceable semantic catalog, ontology, and nonprofit workflow maps from local files and databases.",
   "author": "Protostar contributors",
